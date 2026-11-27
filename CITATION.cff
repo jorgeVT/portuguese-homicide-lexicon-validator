@@ -7,6 +7,7 @@ abstract: >-
   the paper "Verifying LLM Extractions without an LLM Judge: A Portuguese Lexicon and
   Three Lines of Evidence on Brazilian Homicide Investigations".
 version: 1.0.0
+doi: "10.5281/zenodo.24605348"
 license:
   - MIT
   - CC-BY-4.0

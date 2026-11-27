@@ -1,5 +1,7 @@
 # Verifying LLM Extractions without an LLM Judge — data and code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24605348.svg)](https://doi.org/10.5281/zenodo.24605348)
+
 This repository accompanies the paper *Verifying LLM Extractions without an LLM
 Judge: A Portuguese Lexicon and Three Lines of Evidence on Brazilian Homicide
 Investigations* (Valverde Tohalino, de Andrade Lopes, and Amancio). It contains the
@@ -97,4 +99,4 @@ Creative Commons Attribution 4.0 International License (`LICENSE-DATA.md`).
 ## Citation
 
 If you use these materials, please cite the paper (reference to be added upon
-publication).
+publication) and this archive: https://doi.org/10.5281/zenodo.24605348
