@@ -1,0 +1,6 @@
+Extraia os 18 campos do anexo policial:
+
+ANEXO:
+<<<
+{document_text}
+>>>

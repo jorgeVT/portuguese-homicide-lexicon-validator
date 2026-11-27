@@ -1,0 +1,812 @@
+{
+  "_metadata": {
+    "description": "Keyword lexicon for validating LLM extractions from Brazilian police homicide investigations (inquéritos policiais) through textual evidence.",
+    "language": "pt-BR",
+    "domain": "Inquéritos policiais — homicide investigations",
+    "version": "1.5",
+    "notes": [
+      "All terms are lowercase, to be matched against the normalized source text.",
+      "Within each category, terms are ordered from most to least specific.",
+      "Subcategory names set each term's confidence level (HIGH, MEDIUM, LOW); 'termos_gerais_com_cautela' holds the LOW terms, which never trigger a contradiction and are not morphologically expanded.",
+      "Multi-word terms (3+ words) carry a lower risk of collisions than single words.",
+      "v1.2: terms added to instrumento_crime and uso_substancias after analyzing indeterminate (no-signal) cases, including singular/plural and gender forms that were missing.",
+      "v1.3: the validator now expands plural/gender forms of HIGH/MEDIUM terms automatically when loading the lexicon. 'tóxico' (uso_substancias/drogas) was moved to termos_gerais_com_cautela (LOW) because its plural 'tóxicos' produced a false positive with 'agentes tóxicos' in poisoning reports; LOW terms are excluded from automatic expansion.",
+      "v1.4: 'machado' (instrumento_crime/arma_branca) was moved to LOW: at the scale of 1000 documents, all 11 contradictions it produced came from the surname 'Machado', never from the weapon (axe).",
+      "v1.5: vocabulary added for uso_substancias: 'embriagava', 'bebeu bastante', 'bebia bastante', 'saiu para beber' (alcool); 'usuário contumaz', 'usuário de substâncias ilícitas', 'usava drogas' (drogas), all as MEDIUM so that negation checking still applies. Candidates rejected for ambiguity: 'vizinhos', 'moradores', 'transeuntes'; and, for existencia_testemunhas, 'populares' (its expanded singular 'popular' collides with 'júri popular') and 'não foi/foram possível localizar testemunhas' (it describes whether formal statements could be taken, not whether witnesses existed). existencia_testemunhas received no safe expansion in this round."
+    ]
+  },
+  "local_tipo": {
+    "_notes": "Do not use 'local' as a standalone term: it appears in every investigation. Prefer multi-word terms.",
+    "via_publica": {
+      "alta_especificidade": [
+        "via pública",
+        "logradouro público",
+        "passeio público",
+        "espaço público",
+        "bem de uso comum",
+        "área pública",
+        "via urbana"
+      ],
+      "media_especificidade": [
+        "rua",
+        "avenida",
+        "calçada",
+        "praça",
+        "rodovia",
+        "estrada",
+        "viela",
+        "beco",
+        "travessa",
+        "alameda",
+        "largo",
+        "rotatória",
+        "cruzamento",
+        "esquina"
+      ],
+      "contexto_confirmatorio": [
+        "em via pública",
+        "na via pública",
+        "na rua",
+        "na avenida",
+        "na calçada",
+        "na praça",
+        "às margens da rodovia",
+        "no acostamento",
+        "na pista"
+      ]
+    },
+    "residencia": {
+      "alta_especificidade": [
+        "residência",
+        "domicílio",
+        "imóvel residencial",
+        "unidade habitacional",
+        "habitação",
+        "moradia",
+        "interior da residência"
+      ],
+      "media_especificidade": [
+        "casa",
+        "apartamento",
+        "lar",
+        "quarto",
+        "sala",
+        "cozinha",
+        "quintal",
+        "varanda",
+        "garagem residencial",
+        "condomínio residencial",
+        "kitnet",
+        "quitinete"
+      ],
+      "contexto_confirmatorio": [
+        "na residência",
+        "em sua residência",
+        "no interior do imóvel",
+        "no interior da casa",
+        "dentro da residência",
+        "em domicílio"
+      ]
+    },
+    "estabelecimento_comercial": {
+      "alta_especificidade": [
+        "estabelecimento comercial",
+        "estabelecimento de comércio",
+        "ponto comercial",
+        "imóvel comercial"
+      ],
+      "media_especificidade": [
+        "bar",
+        "boteco",
+        "barzinho",
+        "restaurante",
+        "lanchonete",
+        "loja",
+        "mercado",
+        "supermercado",
+        "mercearia",
+        "padaria",
+        "açougue",
+        "farmácia",
+        "posto de gasolina",
+        "posto de combustível",
+        "oficina mecânica",
+        "salão de beleza",
+        "barbearia",
+        "academia",
+        "lan house",
+        "boca de fumo"
+      ],
+      "contexto_confirmatorio": [
+        "no interior do estabelecimento",
+        "dentro do bar",
+        "nas imediações do bar",
+        "no estabelecimento comercial"
+      ]
+    },
+    "zona_rural": {
+      "alta_especificidade": [
+        "zona rural",
+        "área rural",
+        "perímetro rural",
+        "imóvel rural",
+        "propriedade rural"
+      ],
+      "media_especificidade": [
+        "fazenda",
+        "sítio",
+        "chácara",
+        "roça",
+        "lavoura",
+        "plantação",
+        "pasto",
+        "mata",
+        "matagal",
+        "área de mata",
+        "brejo",
+        "córrego",
+        "ribeirão",
+        "área de caatinga",
+        "cerrado",
+        "canavial"
+      ],
+      "contexto_confirmatorio": [
+        "na zona rural",
+        "em área rural",
+        "na fazenda",
+        "no sítio",
+        "em área de mata",
+        "na roça"
+      ]
+    },
+    "estabelecimento": {
+      "_notes": "RISK: 'local' or 'estabelecimento' alone are too generic; use only multi-word forms.",
+      "alta_especificidade": [
+        "estabelecimento de ensino",
+        "estabelecimento de saúde",
+        "estabelecimento prisional",
+        "instituição pública",
+        "repartição pública",
+        "órgão público"
+      ],
+      "media_especificidade": [
+        "escola",
+        "colégio",
+        "universidade",
+        "hospital",
+        "upa",
+        "posto de saúde",
+        "delegacia",
+        "presídio",
+        "penitenciária",
+        "cadeia",
+        "fórum",
+        "banco",
+        "agência bancária",
+        "clube",
+        "boate",
+        "motel",
+        "hotel",
+        "pousada",
+        "igreja",
+        "templo"
+      ],
+      "contexto_confirmatorio": [
+        "no interior da escola",
+        "no hospital",
+        "nas dependências do",
+        "no estabelecimento"
+      ]
+    },
+    "evento_publico": {
+      "alta_especificidade": [
+        "evento público",
+        "aglomeração pública",
+        "concentração de pessoas"
+      ],
+      "media_especificidade": [
+        "show",
+        "festa",
+        "baile",
+        "forró",
+        "arraial",
+        "carnaval",
+        "comício",
+        "manifestação",
+        "tumulto",
+        "briga generalizada"
+      ],
+      "contexto_confirmatorio": [
+        "durante o evento",
+        "no baile",
+        "durante a festa",
+        "no show"
+      ]
+    }
+  },
+  "instrumento_crime": {
+    "_notes": "RISK: 'golpes' is generic (it appears with both arma_branca and objeto_contundente); use 'golpes de faca' vs 'golpes de objeto'. 'disparo' may appear without being the crime instrument.",
+    "arma_fogo": {
+      "alta_especificidade": [
+        "arma de fogo",
+        "projétil de arma de fogo",
+        "disparo de arma de fogo",
+        "ferimento por arma de fogo",
+        "lesão por projétil",
+        "perfuração por projétil",
+        "exame balístico",
+        "laudo de exame balístico",
+        "perícia balística"
+      ],
+      "media_especificidade": [
+        "revólver",
+        "pistola",
+        "espingarda",
+        "fuzil",
+        "rifle",
+        "submetralhadora",
+        "carabina",
+        "garrucha",
+        "soquete",
+        "tiro",
+        "disparo",
+        "projétil",
+        "bala",
+        "munição",
+        "cápsula",
+        "estojo",
+        "calibre",
+        "cano",
+        "armamento",
+        "cartucho",
+        "disparos"
+      ],
+      "contexto_confirmatorio": [
+        "atingida por disparo",
+        "vítima de disparo",
+        "ferida a bala",
+        "baleada",
+        "baleado",
+        "lesão por projétil",
+        "perfuração por projétil",
+        "número de disparos"
+      ]
+    },
+    "arma_branca": {
+      "alta_especificidade": [
+        "arma branca",
+        "instrumento cortante",
+        "instrumento perfurocortante",
+        "instrumento cortoperfurante",
+        "perfuração por objeto cortante",
+        "lesão perfurocortante",
+        "lesão cortocontusa",
+        "lesão incisa"
+      ],
+      "media_especificidade": [
+        "faca",
+        "facão",
+        "punhal",
+        "canivete",
+        "estilete",
+        "navalha",
+        "lâmina",
+        "foice",
+        "tesoura",
+        "objeto pontiagudo"
+      ],
+      "contexto_confirmatorio": [
+        "golpes de faca",
+        "facadas",
+        "esfaqueado",
+        "esfaqueada",
+        "golpes de facão",
+        "lesão por arma branca",
+        "ferida por faca",
+        "facada",
+        "golpe de faca"
+      ],
+      "termos_gerais_com_cautela": [
+        "machado"
+      ]
+    },
+    "veiculo": {
+      "alta_especificidade": [
+        "instrumento veículo",
+        "atropelamento",
+        "colisão com pedestre",
+        "acidente de trânsito com vítima fatal",
+        "morte por atropelamento"
+      ],
+      "media_especificidade": [
+        "veículo",
+        "automóvel",
+        "carro",
+        "motocicleta",
+        "moto",
+        "caminhão",
+        "ônibus",
+        "bicicleta",
+        "colisão",
+        "capotamento",
+        "choque"
+      ],
+      "contexto_confirmatorio": [
+        "atropelado por",
+        "vítima de atropelamento",
+        "atingida pelo veículo",
+        "colisão fatal",
+        "morte decorrente de acidente de trânsito"
+      ]
+    },
+    "veneno": {
+      "alta_especificidade": [
+        "envenenamento",
+        "intoxicação exógena",
+        "substância tóxica",
+        "toxicologia positiva para",
+        "laudo toxicológico positivo",
+        "ingestão de veneno",
+        "agrotóxico",
+        "envenenado",
+        "envenenada"
+      ],
+      "media_especificidade": [
+        "veneno",
+        "intoxicação",
+        "pesticida",
+        "raticida",
+        "inseticida",
+        "cianeto",
+        "arsênio",
+        "metanol",
+        "overdose",
+        "envenenamento por",
+        "agentes tóxicos"
+      ],
+      "contexto_confirmatorio": [
+        "morte por intoxicação",
+        "óbito por envenenamento",
+        "ingestão de substância",
+        "ingestão de agrotóxico"
+      ]
+    },
+    "objeto_contundente": {
+      "alta_especificidade": [
+        "objeto contundente",
+        "instrumento contundente",
+        "traumatismo contuso",
+        "lesão contusa",
+        "trauma cranioencefálico por objeto",
+        "golpes de objeto",
+        "agente contundente",
+        "objeto vulnerante contundente"
+      ],
+      "media_especificidade": [
+        "pedra",
+        "tijolo",
+        "pedaço de madeira",
+        "cabo de enxada",
+        "barra de ferro",
+        "chave de fenda",
+        "martelo",
+        "capacete",
+        "coronhada",
+        "bengala",
+        "bastão",
+        "porrete",
+        "paulada",
+        "pancada",
+        "agente corto-contundente",
+        "agente perfurocontundente"
+      ],
+      "contexto_confirmatorio": [
+        "golpes com objeto",
+        "pancadas",
+        "espancamento",
+        "pauladas",
+        "linchamento"
+      ]
+    },
+    "desconhecido": {
+      "alta_especificidade": [
+        "instrumento não identificado",
+        "meio não determinado",
+        "instrumento desconhecido",
+        "objeto não identificado",
+        "arma não identificada",
+        "meio de execução desconhecido",
+        "não foi possível determinar o instrumento"
+      ]
+    }
+  },
+  "causa_mortis_indicada": {
+    "_notes": "IMPORTANT: 'faleceu' and 'veio a óbito' confirm a death but NOT that its cause is stated. Keep the confirmation of death separate from the statement of the cause.",
+    "sim": {
+      "causa_especificada": [
+        "causa da morte",
+        "causa mortis",
+        "causa do óbito",
+        "causa determinada",
+        "morte causada por",
+        "óbito decorrente de",
+        "morte em decorrência de",
+        "morte por",
+        "morte provocada por"
+      ],
+      "documentacao_pericial": [
+        "laudo de necropsia",
+        "laudo necroscópico",
+        "exame necroscópico",
+        "laudo de exame cadavérico",
+        "atestado de óbito",
+        "declaração de óbito",
+        "laudo médico legal",
+        "laudo do iml",
+        "instituto médico legal"
+      ],
+      "causa_clinica_especifica": [
+        "traumatismo cranioencefálico",
+        "ferimento por projétil",
+        "hemorragia interna",
+        "hemorragia externa",
+        "asfixia mecânica",
+        "enforcamento",
+        "afogamento",
+        "intoxicação aguda",
+        "parada cardiorrespiratória por",
+        "choque hipovolêmico"
+      ]
+    },
+    "nao": {
+      "causa_nao_determinada": [
+        "causa da morte não determinada",
+        "causa indeterminada",
+        "causa não esclarecida",
+        "causa inconclusiva",
+        "causa não identificada",
+        "não foi possível determinar a causa",
+        "sem causa de morte determinada"
+      ],
+      "documentacao_pendente": [
+        "aguarda resultado de necropsia",
+        "aguarda laudo",
+        "laudo pendente",
+        "sem laudo",
+        "necropsia não realizada",
+        "sem necropsia",
+        "aguarda exame"
+      ]
+    }
+  },
+  "suspeito_identificado": {
+    "_notes": "Difference from autoria_conhecida: suspeito_identificado means a specific person is named as a suspect; autoria_conhecida means authorship is established.",
+    "sim": {
+      "identificacao_direta": [
+        "suspeito identificado",
+        "suspeito de nome",
+        "suspeito conhecido",
+        "suspeito apontado",
+        "suspeito indicado",
+        "pessoa apontada como suspeita",
+        "indivíduo identificado como suspeito"
+      ],
+      "identificacao_formal": [
+        "indiciado",
+        "autuado em flagrante",
+        "preso em flagrante",
+        "capturado",
+        "detido",
+        "conduzido à delegacia",
+        "qualificado como suspeito"
+      ],
+      "identificacao_informal": [
+        "apontado como autor",
+        "reconhecido como",
+        "indicado como suspeito",
+        "acusado pelo nome",
+        "identificado pela vítima",
+        "identificado por testemunha",
+        "reconhecido por"
+      ]
+    },
+    "nao": {
+      "nao_identificado": [
+        "suspeito não identificado",
+        "sem suspeito identificado",
+        "suspeito desconhecido",
+        "autor desconhecido",
+        "autoria não identificada",
+        "não foi possível identificar o suspeito"
+      ],
+      "fuga": [
+        "suspeito em fuga",
+        "paradeiro desconhecido",
+        "autor fugiu",
+        "evadiu-se do local",
+        "não foi localizado"
+      ]
+    }
+  },
+  "autoria_conhecida": {
+    "_notes": "Difference from suspeito_identificado: autoria_conhecida implies certainty, or a high, legally relevant probability, not just being named.",
+    "sim": {
+      "autoria_confirmada": [
+        "autoria conhecida",
+        "autoria definida",
+        "autoria comprovada",
+        "autoria esclarecida",
+        "autoria delitiva conhecida",
+        "confirmado como autor",
+        "autor do fato identificado"
+      ],
+      "confissao": [
+        "confessou o crime",
+        "confessou a autoria",
+        "assumiu a autoria",
+        "admitiu ter praticado",
+        "confissão do acusado"
+      ],
+      "flagrante_indiciamento": [
+        "indiciado como autor",
+        "indiciado pelo crime",
+        "preso em flagrante delito",
+        "flagrado no ato",
+        "autuado em flagrante"
+      ]
+    },
+    "nao": {
+      "autoria_desconhecida": [
+        "autoria desconhecida",
+        "autoria não esclarecida",
+        "autoria não definida",
+        "autor não identificado",
+        "sem identificação do autor",
+        "não foi possível determinar a autoria",
+        "autoria não comprovada"
+      ]
+    }
+  },
+  "existencia_testemunhas": {
+    "_notes": "RISK: 'testemunha' alone appears often in procedural contexts ('ouvida como testemunha'). Prefer terms that indicate presence at the time of the crime.",
+    "sim": {
+      "presenca_no_fato": [
+        "presenciou o fato",
+        "testemunha ocular",
+        "estava presente no local",
+        "viu o ocorrido",
+        "presenciou o crime",
+        "presenciou o homicídio",
+        "viu o autor",
+        "confirmou ter presenciado",
+        "declarou ter visto"
+      ],
+      "depoimento_relevante": [
+        "testemunha do fato",
+        "testemunho sobre o ocorrido",
+        "depoimento de quem presenciou",
+        "ouviu os disparos",
+        "ouviu os gritos",
+        "viu o autor fugir"
+      ],
+      "termos_gerais_com_cautela": [
+        "testemunha",
+        "testemunho",
+        "depoimento de"
+      ]
+    },
+    "nao": {
+      "ausencia_confirmada": [
+        "sem testemunhas",
+        "não há testemunhas",
+        "nenhuma testemunha",
+        "ausência de testemunhas",
+        "crime sem testemunhas",
+        "nenhuma pessoa presenciou",
+        "não foi presenciado por ninguém",
+        "ocorreu sem testemunhas"
+      ],
+      "local_ermo": [
+        "local ermo",
+        "sem pessoas no local",
+        "local deserto",
+        "local isolado",
+        "nenhuma pessoa no local"
+      ]
+    }
+  },
+  "intervencao_policial": {
+    "_notes": "Problematic variable: the models interpret it differently. The key distinction is active police intervention in the event vs. the mere later registration of the case; the lexicon must capture ACTIVE intervention.",
+    "sim": {
+      "intervencao_ativa_direta": [
+        "morte em confronto com a polícia",
+        "morte em confronto policial",
+        "auto de resistência",
+        "resistência seguida de morte",
+        "morte por intervenção policial",
+        "abatido por policial",
+        "atingido por disparo policial",
+        "morto em ação policial",
+        "resultado de ação policial",
+        "morte decorrente de intervenção policial",
+        "mdip",
+        "confronto com policiais"
+      ],
+      "intervencao_no_momento": [
+        "policiais presentes no local",
+        "policiais intervieram",
+        "abordagem policial",
+        "operação policial",
+        "diligência policial",
+        "guarnição policial no local",
+        "policial em serviço",
+        "policial de folga",
+        "reagiu à abordagem policial",
+        "reagiu à ação policial"
+      ],
+      "flagrante_com_confronto": [
+        "preso em flagrante após confronto",
+        "capturado após troca de tiros",
+        "baleado durante abordagem",
+        "morto durante abordagem policial"
+      ]
+    },
+    "nao": {
+      "sem_intervencao": [
+        "sem intervenção policial",
+        "crime sem presença policial",
+        "não houve intervenção policial",
+        "ocorreu sem presença policial",
+        "policiais chegaram após o fato",
+        "policiais acionados após o ocorrido",
+        "constatado pelos policiais que chegaram ao local",
+        "ao chegar ao local a guarnição encontrou"
+      ],
+      "registro_posterior": [
+        "comunicado à polícia",
+        "acionado o socorro",
+        "polícia tomou conhecimento",
+        "boletim de ocorrência registrado",
+        "fato comunicado"
+      ]
+    }
+  },
+  "uso_substancias": {
+    "_notes": "One of the variables with the lowest agreement between models. The main difficulty is distinguishing (a) the text does not mention the topic [null], (b) the text explicitly says there was no use [nao], and (c) there is evidence of use [alcool/drogas/ambos]. Terms for 'nao' must be very specific.",
+    "alcool": {
+      "alta_especificidade": [
+        "embriaguez alcoólica",
+        "estado de embriaguez",
+        "sob efeito de álcool",
+        "influência de álcool",
+        "intoxicação alcoólica",
+        "laudo de alcoolemia",
+        "teor alcoólico",
+        "bafômetro positivo"
+      ],
+      "media_especificidade": [
+        "álcool",
+        "bebida alcoólica",
+        "cerveja",
+        "cachaça",
+        "whisky",
+        "vinho",
+        "destilado",
+        "etílico",
+        "etanol",
+        "embriagado",
+        "bêbado",
+        "alcoolizado",
+        "cheirando a álcool",
+        "embriaguez",
+        "embriagada",
+        "bebidas alcoólicas",
+        "alcoólatra",
+        "alterado pela bebida",
+        "alterados pela bebida",
+        "embriagava",
+        "bebeu bastante",
+        "bebia bastante",
+        "saiu para beber"
+      ],
+      "contexto_confirmatorio": [
+        "estava bêbado",
+        "estava embriagado",
+        "havia ingerido bebida alcoólica",
+        "cheirava a álcool",
+        "sob efeito de bebida alcoólica",
+        "alcoolizado no momento",
+        "ingestão de bebida alcoólica",
+        "ingestão de bebidas alcoólicas"
+      ]
+    },
+    "drogas": {
+      "alta_especificidade": [
+        "sob efeito de entorpecente",
+        "sob efeito de substância psicoativa",
+        "sob efeito de droga ilícita",
+        "laudo toxicológico positivo para",
+        "uso de substância ilícita",
+        "dependente químico"
+      ],
+      "media_especificidade": [
+        "droga",
+        "entorpecente",
+        "cocaína",
+        "crack",
+        "maconha",
+        "cannabis",
+        "skunk",
+        "heroína",
+        "metanfetamina",
+        "ecstasy",
+        "lança-perfume",
+        "loló",
+        "nóia",
+        "viciado",
+        "usuário de drogas",
+        "dependente de crack",
+        "drogas",
+        "entorpecentes",
+        "usuária de drogas",
+        "craque",
+        "noia",
+        "cetamina",
+        "usuário contumaz",
+        "usuário de substâncias ilícitas",
+        "usava drogas"
+      ],
+      "contexto_confirmatorio": [
+        "estava drogado",
+        "sob efeito de drogas",
+        "havia usado drogas",
+        "estava sob influência de entorpecentes",
+        "toxicológico positivo",
+        "usuário de entorpecentes",
+        "uso de drogas",
+        "consumo de entorpecentes",
+        "consumiu entorpecentes"
+      ],
+      "termos_gerais_com_cautela": [
+        "tráfico de entorpecentes",
+        "tóxico"
+      ]
+    },
+    "ambos": {
+      "_notes": "Use only when the text explicitly mentions both alcohol AND drugs.",
+      "alta_especificidade": [
+        "álcool e drogas",
+        "bebida alcoólica e entorpecente",
+        "sob efeito de álcool e entorpecentes",
+        "policonsumo",
+        "uso combinado de álcool e droga"
+      ],
+      "media_especificidade": [
+        "alcoolizado e drogado",
+        "embriagado e sob efeito de droga",
+        "álcool e substância",
+        "bebida e droga"
+      ]
+    },
+    "nao": {
+      "_notes": "CRITICAL: use only when the text EXPLICITLY denies use. If the text does not mention the topic, the result must be null/indeterminate, NOT 'nao'.",
+      "negacao_explicita": [
+        "não havia ingerido bebida alcoólica",
+        "sem uso de álcool",
+        "sem uso de drogas",
+        "sem uso de entorpecentes",
+        "não estava sob efeito de álcool",
+        "não estava sob efeito de drogas",
+        "não fazia uso de substâncias",
+        "negou uso de substâncias",
+        "laudo toxicológico negativo",
+        "toxicológico negativo",
+        "alcoolemia negativa",
+        "sem sinais de embriaguez",
+        "sem sinais de uso de drogas",
+        "não era usuário de drogas",
+        "não consumia drogas"
+      ]
+    }
+  }
+}

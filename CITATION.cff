@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+title: "Portuguese homicide lexicon and validator for LLM extractions"
+abstract: >-
+  Portuguese keyword lexicon, lexicon-based validator, extraction prompt, and derived
+  data (values extracted by four LLMs, validator outcomes, and human annotations) from
+  the paper "Verifying LLM Extractions without an LLM Judge: A Portuguese Lexicon and
+  Three Lines of Evidence on Brazilian Homicide Investigations".
+version: 1.0.0
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/jorgeVT/portuguese-homicide-lexicon-validator"
+keywords:
+  - information extraction
+  - large language models
+  - LLM-as-a-judge
+  - lexicon-based validation
+  - legal NLP
+  - Portuguese
+authors:
+  - family-names: "Valverde Tohalino"
+    given-names: "Jorge"
+    orcid: "https://orcid.org/0009-0007-4838-5420"
+    affiliation: "Instituto de Ciências Matemáticas e de Computação (ICMC), Universidade de São Paulo"
+  - family-names: "de Andrade Lopes"
+    given-names: "Alneu"
+    affiliation: "Instituto de Ciências Matemáticas e de Computação (ICMC), Universidade de São Paulo"
+  - family-names: "Amancio"
+    given-names: "Diego Raphael"
+    affiliation: "Instituto de Ciências Matemáticas e de Computação (ICMC), Universidade de São Paulo"
